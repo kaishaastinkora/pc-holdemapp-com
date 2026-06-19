@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德州扑克App – 信息卡片介绍</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f7f3ed; /* 米白基调 */
+            color: #2e2b28;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 主视觉卡片 hero */
+        .hero-card {
+            background: #fffcf7;
+            border-radius: 2rem;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+            margin-bottom: 2.5rem;
+            border: 1px solid #e9e1d6;
+        }
+
+        .hero-card h1 {
+            font-size: 2.4rem;
+            font-weight: 550;
+            letter-spacing: -0.01em;
+            color: #1f1b18;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-card .sub {
+            font-size: 1.15rem;
+            color: #5b554e;
+            max-width: 700px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-card .meta-tag {
+            display: inline-block;
+            background: #e8e0d5;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #3f3a35;
+        }
+
+        /* 用途卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.6rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border-radius: 1.6rem;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #ece4da;
+            transition: box-shadow 0.2s;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .info-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            font-weight: 520;
+            color: #24201c;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: #4a443e;
+            font-size: 0.95rem;
+        }
+
+        /* 适合人群 + 引用提示框 */
+        .split-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .split-row > * {
+            flex: 1 1 260px;
+        }
+
+        .audience-box {
+            background: #fffcf7;
+            border-radius: 1.6rem;
+            padding: 1.8rem 1.8rem;
+            border: 1px solid #e6ddd1;
+        }
+
+        .audience-box h3 {
+            font-size: 1.2rem;
+            font-weight: 520;
+            margin-bottom: 1rem;
+            color: #1f1b18;
+        }
+
+        .audience-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .audience-box li {
+            padding: 0.4rem 0;
+            color: #4a443e;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .audience-box li::before {
+            content: "▹";
+            color: #a28d73;
+            font-weight: 400;
+        }
+
+        .tip-block {
+            background: #eee7de;
+            border-radius: 1.6rem;
+            padding: 1.8rem 1.8rem;
+            border-left: 5px solid #b7a187;
+            color: #2d2823;
+        }
+
+        .tip-block .tip-label {
+            font-weight: 550;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #6f5d4a;
+            margin-bottom: 0.3rem;
+        }
+
+        .tip-block p {
+            font-size: 0.98rem;
+        }
+
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: #ffffff;
+            border-radius: 1.6rem;
+            padding: 2rem 2rem;
+            border: 1px solid #e6ddd1;
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        .link-paragraph a {
+            color: #7a5f42;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .link-paragraph a:hover {
+            color: #4d3b2a;
+        }
+
+        /* 常见问题摘要 */
+        .faq-summary {
+            background: #faf6f0;
+            border-radius: 1.6rem;
+            padding: 2rem 2rem;
+            border: 1px solid #e2d8cb;
+            margin-bottom: 2.5rem;
+        }
+
+        .faq-summary h3 {
+            font-size: 1.2rem;
+            font-weight: 520;
+            margin-bottom: 1.4rem;
+            color: #1f1b18;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e7ded2;
+            padding: 1rem 0;
+        }
+
+        .faq-item:last-of-type {
+            border-bottom: 0;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #2d2823;
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-a {
+            color: #4f4942;
+            font-size: 0.92rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 1rem 0.8rem; }
+            .hero-card { padding: 1.8rem 1.2rem; }
+            .hero-card h1 { font-size: 1.9rem; }
+            .card-grid { gap: 1rem; }
+            .info-card { padding: 1.4rem; }
+            .split-row { gap: 1.2rem; }
+            .link-paragraph { padding: 1.4rem; }
+            .faq-summary { padding: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 主视觉卡片 -->
+    <div class="hero-card">
+        <h1>德州扑克App · 用途速览</h1>
+        <div class="sub">
+            从规则练习到朋友对局，一份直观的定位介绍。如果你正在找一款能随时打开、界面干净的德扑工具，这里就是起点。
+        </div>
+        <span class="meta-tag">信息卡片 · 生活化指引</span>
+    </div>
+
+    <!-- 用途卡片 -->
+    <div class="card-grid">
+        <div class="info-card">
+            <span class="card-icon">🃏</span>
+            <h3>规则学习与手牌练习</h3>
+            <p>适合刚接触德扑的玩家，通过提示和概率参考一步步熟悉翻牌、转牌、河牌的节奏，降低上桌门槛。</p>
+        </div>
+        <div class="info-card">
+            <span class="card-icon">📊</span>
+            <h3>策略推演与决策回顾</h3>
+            <p>记录关键手牌，复盘加注、弃牌或诈唬的时机，慢慢形成自己的打牌风格，不止是凭感觉。</p>
+        </div>
+        <div class="info-card">
+            <span class="card-icon">🎯</span>
+            <h3>休闲对局与好友约局</h3>
+            <p>提供快速匹配和私人房间两种模式，不论一个人练习还是叫上朋友切磋，都能找到合适节奏。</p>
+        </div>
+    </div>
+
+    <!-- 适合人群 + 提示框 -->
+    <div class="split-row">
+        <div class="audience-box">
+            <h3>☕ 适合谁使用</h3>
+            <ul>
+                <li>想尝试德扑但找不到清晰入口的新手</li>
+                <li>已有基础、希望提升读牌和决策能力的业余玩家</li>
+                <li>平时和同事、朋友偶尔约局，需要稳定工具的休闲用户</li>
+                <li>偏好干净界面、不想面对弹窗广告的普通爱好者</li>
+            </ul>
+        </div>
+        <div class="tip-block">
+            <div class="tip-label">📌 一点参考</div>
+            <p>任何牌类工具都不能保证赢利或提高胜率。把它当作一款练习和娱乐的辅助就好，放松心态，享受游戏本身。</p>
+        </div>
+    </div>
+
+    <!-- 自然链接段落（介绍网站用途） -->
+    <div class="link-paragraph">
+        <p>
+            如果你正在确认这个网站是否对口，可以直接了解 <a href="https://pc-holdemapp.com">德州扑克app</a> 的界面风格和功能模块。
+            页面主要展示产品定位、常见用途以及适合的人群，帮助新访客快速判断是否与自己的需求匹配。
+            整体以信息卡片和文字说明为主，没有复杂的跳转或注册门槛，你只需浏览就能大致了解它的适用场景。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <h3>❓ 常见疑问摘要</h3>
+        <div class="faq-item">
+            <div class="faq-q">这个 app 需要付费吗？</div>
+            <div class="faq-a">基础的对局和练习功能是免费的，部分高级统计或定制房间可能有内购选项。具体以 app 内说明为准。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">新手完全没有经验，能直接上手吗？</div>
+            <div class="faq-a">可以。游戏内包含规则提示和默认的推荐行动参考，不过建议先花几分钟熟悉一下手牌大小和行动顺序。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">和真人玩家对战还是机器人？</div>
+            <div class="faq-a">两种都有。匹配模式下会优先安排真实玩家，练习模式则由机器人模拟。私人房间可以自己设定对手类型。</div>
+        </div>
+    </div>
+
+    <!-- 底部（不影响整体的简洁感） -->
+    <div style="text-align: center; font-size: 0.8rem; color: #8b8076; padding: 1.2rem 0 0.2rem; border-top: 1px solid #e1d7ca;">
+        信息卡片 · 仅供了解用途
+    </div>
+
+</div>
+</body>
+</html>
